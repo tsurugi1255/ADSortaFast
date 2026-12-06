@@ -789,17 +789,18 @@ export const normalAchievements = [
   {
     id: 114,
     name: "You're a mistake",
-    description: "Fail an Eternity Challenge.",
-    checkRequirement: () => true,
-    checkEvent: GAME_EVENT.CHALLENGE_FAILED,
+    description: "Complete a failable Eternity Challenge.",
+    checkRequirement: () => EternityChallenge(4).completions >= 1 || EternityChallenge(12).completions >= 1,
+    checkEvent: GAME_EVENT.ETERNITY_RESET_AFTER,
     reward: "A fading sense of accomplishment.",
     effect: () => "Sense of accomplishment (fading)"
   },
   {
     id: 115,
     name: "I wish I had gotten 7 eternities",
-    description: "Start an Infinity Challenge inside an Eternity Challenge.",
-    checkEvent: GAME_EVENT.ACHIEVEMENT_EVENT_OTHER,
+    description: "Complete an Eternity Challenge.",
+    checkRequirement: () => EternityChallenges.completions >= 1,
+    checkEvent: GAME_EVENT.ETERNITY_RESET_AFTER
   },
   {
     id: 116,
