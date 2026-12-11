@@ -59,7 +59,7 @@ export default {
     timeEstimate() {
       if (!this.hasTimeEstimate || !this.hasRemnants) return null;
       if (this.notAffordable) return "Never affordable due to Generated Galaxy cap";
-      return this.currentTimeEstimate;
+      return `${this.currentTimeEstimate} ➜ ${this.projectedTimeEstimate}`;
     },
     hasTimeEstimate() {
       return !(this.canBuy ||
