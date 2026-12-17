@@ -162,7 +162,7 @@ export const normalAchievements = [
     id: 35,
     name: "Don't you dare sleep",
     get description(){return `Be offline for a period of over ${formatInt(6)} hours (game real time).`;},
-    checkRequirement: () => (((Date.now() - player.lastUpdate) * getGlobalSpeedFactor()) >= 21600000),
+    checkRequirement: () => (((Date.now() - player.lastUpdate) * getGlobalSpeedFactor()) >= 21600000) || player.realities >= 1,
     checkEvent: GAME_EVENT.GAME_TICK_BEFORE
   },
   {
@@ -502,7 +502,7 @@ export const normalAchievements = [
     id: 76,
     name: "One for each dimension",
     get description() { return `Play for ${formatInt(8)} days (game game time).`; },
-    checkRequirement: () => Time.totalTimePlayed.totalDays >= 8,
+    checkRequirement: () => Time.totalTimePlayed.totalDays >= 8 || player.realities >= 1,
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
     reward: "Extremely small multiplier to Antimatter Dimensions based on time played.",
     effect: () => Math.max(Math.pow(Time.totalTimePlayed.totalDays / 2, 0.05), 1),
