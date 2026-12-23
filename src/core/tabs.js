@@ -31,6 +31,15 @@ class SubtabState {
   }
 
   get isAvailable() {
+    if (Pelle.isDoomed) {
+      const hiddenSubtabs = {
+        automation: ["automator"],
+        reality: ["upgrades", "imag_upgrades", "perks", "hole", "alchemy"],
+        celestials: ["teresa", "effarig", "enslaved", "v", "ra", "laitela"]
+      };
+
+      if (hiddenSubtabs[this._parent.key]?.includes(this.key)) return false;
+    }
     return !this.isPermanentlyHidden && (this.isOpen || !this.isHidden && this.isUnlocked);
   }
 
