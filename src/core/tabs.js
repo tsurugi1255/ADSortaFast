@@ -31,6 +31,7 @@ class SubtabState {
   }
 
   get isAvailable() {
+    // Hide tabs in Pelle
     if (Pelle.isDoomed) {
       const hiddenSubtabs = {
         automation: ["automator"],
@@ -40,6 +41,10 @@ class SubtabState {
 
       if (hiddenSubtabs[this._parent.key]?.includes(this.key)) return false;
     }
+
+    // Hide perks tabs after all perks bought
+    if (player.reality.perks.size === Perks.all.length && this.key === "perks") return false;
+
     return !this.isPermanentlyHidden && (this.isOpen || !this.isHidden && this.isUnlocked);
   }
 
