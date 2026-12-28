@@ -68,7 +68,7 @@ window.player = {
     },
     eternity: {
       mode: 0,
-      amount: DC.D1,
+      amount: 0,
       increaseWithMult: true,
       time: 1,
       xHighest: DC.D1,
@@ -81,7 +81,7 @@ window.player = {
       amount: DC.D1,
       increaseWithMult: true,
       time: 5,
-      xHighest: DC.D1,
+      xHighest: DC.E25,
       isActive: false,
       lastTick: 0
     },
@@ -134,53 +134,53 @@ window.player = {
     },
     infinityDims: {
       all: Array.range(0, 8).map(() => ({
-        isActive: false,
+        isActive: true,
         lastTick: 0,
       })),
       isActive: true,
     },
     timeDims: {
       all: Array.range(0, 8).map(() => ({
-        isActive: false,
+        isActive: true,
         lastTick: 0,
       })),
       isActive: true,
     },
     replicantiGalaxies: {
-      isActive: false,
+      isActive: true,
     },
     replicantiUpgrades: {
       all: Array.range(0, 3).map(() => ({
-        isActive: false,
+        isActive: true,
         lastTick: 0,
       })),
       isActive: true,
     },
     timeTheorems: {
-      isActive: false,
+      isActive: true,
     },
     dilationUpgrades: {
       all: Array.range(0, 3).map(() => ({
-        isActive: false,
+        isActive: true,
         lastTick: 0,
       })),
       isActive: true,
     },
     blackHolePower: {
       all: Array.range(0, 2).map(() => ({
-        isActive: false,
+        isActive: true,
       })),
       isActive: true,
     },
     realityUpgrades: {
       all: Array.range(0, 5).map(() => ({
-        isActive: false,
+        isActive: true,
       })),
       isActive: true,
     },
     imaginaryUpgrades: {
       all: Array.range(0, 10).map(() => ({
-        isActive: false,
+        isActive: true,
       })),
       isActive: true,
     },
@@ -196,9 +196,9 @@ window.player = {
       isActive: false,
       multiplier: 1.05,
     },
-    singularity: { isActive: false },
-    ipMultBuyer: { isActive: false, },
-    epMultBuyer: { isActive: false, },
+    singularity: { isActive: true },
+    ipMultBuyer: { isActive: true, },
+    epMultBuyer: { isActive: true, },
   },
   infinityPoints: DC.D0,
   infinities: DC.D0,
