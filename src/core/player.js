@@ -68,7 +68,7 @@ window.player = {
     },
     eternity: {
       mode: 0,
-      amount: 0,
+      amount: DC.D0,
       increaseWithMult: true,
       time: 1,
       xHighest: DC.D1,
