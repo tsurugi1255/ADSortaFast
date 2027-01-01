@@ -57,6 +57,10 @@ class PerkState extends SetPurchasableMechanicState {
     GameCache.achievementPeriod.invalidate();
     GameCache.buyablePerks.invalidate();
     EventHub.dispatch(GAME_EVENT.PERK_BOUGHT);
+    if (player.reality.perks.size === Perks.all.length) {
+      const reality = Tab.reality.perks;
+      player.options.hiddenSubtabBits[reality._parent.id] |= (1 << reality.id);
+    }
   }
 }
 
