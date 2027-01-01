@@ -42,9 +42,6 @@ class SubtabState {
       if (hiddenSubtabs[this._parent.key]?.includes(this.key)) return false;
     }
 
-    // Hide perks tabs after all perks bought
-    if (player.reality.perks.size === Perks.all.length && this.key === "perks") return false;
-
     return !this.isPermanentlyHidden && (this.isOpen || !this.isHidden && this.isUnlocked);
   }
 
